@@ -1,0 +1,27 @@
+{
+  "name": "emolingua",
+  "version": "0.1.0",
+  "description": "Real-time emotion translation system",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:api": "playwright test tests/api.endpoints.spec.js",
+    "test:ws": "playwright test tests/websocket.spec.js",
+    "test:session": "playwright test tests/session.spec.js",
+    "test:emotion": "playwright test tests/emotion.spec.js",
+    "test:performance": "playwright test tests/performance.spec.js",
+    "test:report": "playwright show-report"
+  },
+  "keywords": [
+    "emotion",
+    "recognition",
+    "real-time",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "latest"
+  }
+}

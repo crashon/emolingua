@@ -1,0 +1,124 @@
+📑 EmoLingua – MVP 기능 명세서 (Feature Specification)
+1. 프로젝트 개요
+
+프로젝트명: EmoLingua (감정 번역기)
+
+목표: 사용자의 음성 + 표정 데이터를 기반으로 실시간 감정 번역 제공
+
+타겟 플랫폼:
+
+데스크톱 앱 (Electron) – 초기 버전
+
+모바일 앱 (React Native) – 차후 확장
+
+지원 OS: Windows, macOS (MVP 기준)
+
+2. 주요 기능 (Core Features)
+2.1 음성 감정 분석 (Speech Emotion Recognition)
+
+입력: 마이크 오디오 스트림
+
+출력: 감정 확률값 (예: {"happy": 0.65, "sad": 0.20, "neutral": 0.15})
+
+분류 범위: 5~6개 감정 (기쁨, 슬픔, 분노, 불안, 놀람, 중립)
+
+기술 스택:
+
+음성 처리: librosa, pyaudio
+
+모델: Pre-trained CNN/LSTM 기반 SER 모델 (RAVDESS/EmoDB 학습)
+
+2.2 표정 감정 분석 (Facial Emotion Recognition)
+
+입력: 웹캠 비디오 스트림
+
+출력: 감정 확률값 (예: {"happy": 0.80, "angry": 0.10, "neutral": 0.10})
+
+분류 범위: 동일하게 5~6개 감정
+
+기술 스택:
+
+얼굴 검출: MediaPipe FaceMesh or OpenCV Haar Cascade
+
+감정 분석: DeepFace (ResNet50 기반)
+
+2.3 감정 융합 로직 (Emotion Fusion Engine)
+
+입력: 음성 감정 결과 + 표정 감정 결과
+
+처리: 단순 가중치 평균 (예: 음성 40%, 표정 60%)
+
+출력: 최종 감정 상태 (예: happy (72%))
+
+2.4 UI/UX – 감정 시각화
+
+실시간 표시 방식
+
+텍스트: “행복 (72%)”
+
+이모지: 😃 / 😟 / 😡 / 😲
+
+컬러 게이지 바: 초록(긍정) ↔ 빨강(부정) 스펙트럼
+
+대화 모드
+
+화면 하단 자막 형태로 현재 발화자 감정 표시
+
+2.5 데이터 로깅 (Emotion Log)
+
+저장 항목: timestamp, audio_emotion, facial_emotion, fused_emotion
+
+저장 방식: 로컬 SQLite DB (MVP 단계)
+
+조회 기능:
+
+일별/주별 감정 히스토리 그래프
+
+3. 아키텍처 (System Architecture)
+[User Input]
+   ├─ 마이크 → 음성 감정 분석 모듈
+   ├─ 웹캠 → 얼굴 감정 분석 모듈
+        ↓
+   [Emotion Fusion Engine]
+        ↓
+   [UI Layer] (실시간 감정 표시 + 로그 저장)
+        ↓
+   [Local DB (SQLite)] (감정 기록 저장)
+
+4. 기술 스택
+
+Frontend: Electron (React + TypeScript)
+
+Backend (로컬): Python (FastAPI)
+
+AI 모델:
+
+Speech Emotion Recognition (CNN/LSTM)
+
+DeepFace (Facial Emotion Recognition)
+
+DB: SQLite (로컬 저장, 클라우드 연동 없음)
+
+패키지:
+
+librosa, pyaudio, mediapipe, opencv-python, deepface, numpy, pandas, matplotlib
+
+5. 성능 목표 (Acceptance Criteria)
+
+실시간 분석 지연 ≤ 500ms
+
+감정 분류 정확도 ≥ 70% (테스트셋 기준)
+
+1시간 연속 사용 시 CPU 점유율 ≤ 30% (중급 PC 기준)
+
+로컬 데이터 저장 안정성 99% 이상
+
+6. MVP 범위 외 (추후 개발 항목)
+
+웨어러블 연동 (심박/EEG)
+
+사용자 맞춤형 감정 학습 (Personalization)
+
+클라우드 데이터 동기화
+
+기업용 대시보드 (SaaS)

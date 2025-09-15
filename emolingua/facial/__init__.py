@@ -1,0 +1,3 @@
+"""
+Facial analysis module initialization.
+"""
